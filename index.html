@@ -1168,12 +1168,12 @@ html.dark-mode .modal { background: #1D1B19; }
   <div class="hero-top-tag">Copa União · Chave Ouro · 3º lugar</div>
   <div class="court">
     <div class="half half-main">
-      <h1 class="half-hero">MISSÃO <span>CUMPRIDA!</span></h1>
+      <h1 class="half-hero">NO <span>PÓDIO!</span></h1>
       <div class="vs-line"><span class="our">METALÚRGICOS</span><i>×</i><span id="heroOpp">BENFICA MOGI</span></div>
       <div class="half-when" id="heroWhen"></div>
     </div>
     <div class="half half-past">
-      <div class="half-tag">Ida do 3º lugar · resultado</div>
+      <div class="half-tag">Disputa do 3º lugar · resultado final</div>
       <div class="past-line" id="heroPast">Perdemos a ida: <b id="heroPts">–</b> em pontos</div>
       <div class="half-row"><span><b id="hsRec">–</b> V · E · D</span><span><b id="hsGoals">–</b> gols</span></div>
     </div>
@@ -1184,12 +1184,12 @@ html.dark-mode .modal { background: #1D1B19; }
 
 <!-- PRÓXIMO CONFRONTO -->
 <div class="section-head">
-  <div class="section-title"><div class="icon-dot"></div>Próximos jogos</div>
+  <div class="section-title"><div class="icon-dot"></div>Fim de campanha</div>
 </div>
 <div id="nextGame"></div>
 
 <details class="quartas-det">
-  <summary><span>3º lugar · ida · River 7 × 4 em pontos</span><span class="qd-sub">detalhes</span></summary>
+  <summary><span>3º lugar · ida e volta · vencemos por 16 × 7</span><span class="qd-sub">detalhes</span></summary>
   <div class="legs-grid" id="terceiroGrid"></div>
 </details>
 
@@ -1232,7 +1232,7 @@ html.dark-mode .modal { background: #1D1B19; }
   <div class="glass-panel">
     <div class="panel-head">
       <div class="panel-head-title">Ranking geral</div>
-      <span style="font-size:10px;color:var(--t3);font-weight:700;">Federação · até 24/11</span>
+      <span style="font-size:10px;color:var(--t3);font-weight:700;">Federação · até 03/12</span>
     </div>
     <div id="classifList" class="scroll-list"></div>
   </div>
@@ -1240,7 +1240,7 @@ html.dark-mode .modal { background: #1D1B19; }
 
 </main>
 <footer class="footer">
-  Atualizado em 24/11 · Fonte: Federação Paulista de Futsal ·
+  Atualizado em 03/12 · Fonte: Federação Paulista de Futsal ·
   <a href="https://eventos.admfutsal.com.br/evento/900" target="_blank" rel="noopener">Sub 7</a> ·
   <a href="https://eventos.admfutsal.com.br/evento/901" target="_blank" rel="noopener">Sub 8</a> ·
   <a href="https://eventos.admfutsal.com.br/evento/902" target="_blank" rel="noopener">Sub 9</a> ·
@@ -1303,7 +1303,13 @@ const TIES = [
   { a:'OCIAN PRAIA CLUBE', b:'AE FRIBURGO', d1:'01/11', d2:'15/11', r:{ 7:[[7,1],[3,5]], 8:[[2,1],[3,1]], 9:[[2,0],[2,2]], 10:[[2,1],[0,2]] } },
   { a:'A. PAULISTA FC MOOCA', b:'MX7 DIADEMA', d1:'31/10', d2:'14/11', r:{ 7:[[1,2],[2,2]], 8:[[2,4],[4,4]], 9:[[3,3],[5,5]], 10:[[3,0],[7,1]] } },
   // ── FINAL DA CHAVE OURO (índice 18): jogo único em 22/11, Ciro I ──
-  { a:'SANTO ANDRÉ FUTSAL', b:'SPORT BENFICA DE MOGI', d1:'22/11', d2:'22/11', single:true, r:{ 7:[[2,5]], 8:[[3,4]], 9:[[5,3]], 10:[[3,2]] } }
+  { a:'SANTO ANDRÉ FUTSAL', b:'SPORT BENFICA DE MOGI', d1:'22/11', d2:'22/11', single:true, r:{ 7:[[2,5]], 8:[[3,4]], 9:[[5,3]], 10:[[3,2]] } },
+  // ── 3º LUGAR DA CHAVE OURO (índice 19): ida 21/11 no River, volta 28/11 em Jundiaí ──
+  { a:'RIVER DO BELÉM', b:'METALÚRGICOS DE JUNDIAÍ', d1:'21/11', d2:'28/11', r:{ 7:[[2,2],[5,8]], 8:[[3,5],[0,2]], 9:[[4,1],[1,6]], 10:[[1,0],[1,2]] } },
+  // ── FINAL DA CHAVE PRATA (20), 29/11 ──
+  { a:'ADC MERCEDES BENZ', b:'CTC VILA EMA', d1:'29/11', d2:'29/11', single:true, r:{ 7:[[6,1]], 8:[[7,0]], 9:[[4,1]], 10:[[2,1]] } },
+  // ── FINAL DA CHAVE BRONZE (21), 28/11 ──
+  { a:'OCIAN PRAIA CLUBE', b:'A. PAULISTA FC MOOCA', d1:'28/11', d2:'28/11', single:true, r:{ 7:[[4,2]], 8:[[3,6]], 9:[[1,3]], 10:[[0,6]] } }
 ];
 
 // ───────── NOSSOS JOGOS (com gols) ─────────
@@ -1368,6 +1374,21 @@ const TERCEIRO_IDA = [
     usGoals:[],
     bonsGoals:[['Pedro Henrique',20,1]] }
 ];
+// 3º lugar · volta 28/11 — Ginásio dos Metalúrgicos (mandante: Metalúrgicos). Adversário nas chaves bons/bonsGoals.
+const TERCEIRO_VOLTA = [
+  { cat:7,  time:'08:30', sumula:147303, bons:5, us:8,
+    usGoals:[['Gregory Melo',5,4],['Lorenzo Goes',10,2],['Nicolas Henrique',11,1],['Enrico Roslen',9,1]],
+    bonsGoals:[['Lucca Pinheiro',15,3],['Nicolas Janasi',60,1],['Theodoro Gameleira',9,1]] },
+  { cat:8,  time:'09:30', sumula:147305, bons:0, us:2,
+    usGoals:[['João Miguel',14,1],['Nicollas Preto',10,1]],
+    bonsGoals:[] },
+  { cat:9,  time:'10:30', sumula:147307, bons:1, us:6,
+    usGoals:[['Miguel Duca',11,3],['Otto Pitombeira',17,1],['Gabriel',7,1],['Davi Oliveira',20,1]],
+    bonsGoals:[['Thiago Martins',8,1]] },
+  { cat:10, time:'11:30', sumula:147309, bons:1, us:2,
+    usGoals:[['Matheus Oliveira',17,1],['Davi lucca',9,1]],
+    bonsGoals:[['Heitor Cariatte',15,1]] }
+];
 // Volta 24/10 — Ginásio dos Metalúrgicos (mandante: Metalúrgicos)
 const VOLTA = [
   { cat:7,  time:'08:30', sumula:146346, bons:0, us:3,
@@ -1425,17 +1446,17 @@ const SEMI = {
 
 // ───────── HERO ─────────
 function renderHero() {
-  let p = 0, q = 0, v = 0, e = 0, d = 0, gf = 0, ga = 0;
-  TERCEIRO_IDA.forEach(g => {
-    gf += g.us; ga += g.bons;
-    if (g.us > g.bons) { p += 3; v++; } else if (g.us === g.bons) { p += 1; q += 1; e++; } else { q += 3; d++; }
-  });
-  document.getElementById('heroPast').innerHTML = `${p > q ? 'Vencemos' : p < q ? 'Perdemos' : 'Empatamos'} a ida: <b id="heroPts">${p} × ${q}</b> em pontos`;
+  const pts = list => list.reduce((s, g) => s + (g.us > g.bons ? 3 : g.us === g.bons ? 1 : 0), 0);
+  const ptsOpp = list => list.reduce((s, g) => s + (g.bons > g.us ? 3 : g.us === g.bons ? 1 : 0), 0);
+  let v = 0, e = 0, d = 0, gf = 0, ga = 0;
+  TERCEIRO_IDA.concat(TERCEIRO_VOLTA).forEach(g => { gf += g.us; ga += g.bons; if (g.us > g.bons) v++; else if (g.us === g.bons) e++; else d++; });
+  const pi = pts(TERCEIRO_IDA), pv = pts(TERCEIRO_VOLTA), qi = ptsOpp(TERCEIRO_IDA), qv = ptsOpp(TERCEIRO_VOLTA), p = pi + pv, q = qi + qv;
+  document.getElementById('heroPast').innerHTML = `${p > q ? 'Vencemos' : 'Perdemos'} o 3º lugar: <b id="heroPts">${p} × ${q}</b> em pontos`;
   document.getElementById('hsRec').textContent = `${v} · ${e} · ${d}`;
   document.getElementById('hsGoals').textContent = `${gf} × ${ga}`;
   document.getElementById('heroOpp').textContent = 'RIVER DO BELÉM';
   document.getElementById('heroWhen').innerHTML =
-    `<span>Volta · ${TERCEIRO.volta.date} · ${TERCEIRO.volta.time}</span><span>Em casa</span><span>Obrigado, garotos! Bora fechar com chave de ouro.</span>`;
+    `<span>Ida · ${pi} × ${qi}</span><span>Volta · ${pv} × ${qv}</span><span>Perdemos a ida e viramos de novo. Parabéns, garotos!</span>`;
 }
 function semiPanel(tag, pill, leg, venue, home, away, open, sub) {
   const mine = venue === VENUE_HOME;
@@ -1463,9 +1484,20 @@ const TERCEIRO = {
 function renderNext() {
   document.getElementById('nextGame').innerHTML = `
     <div class="next-stack">
-      ${semiPanel('3º lugar · volta', 'Último jogo', TERCEIRO.volta, VENUE_HOME, 'METALÚRGICOS DE JUNDIAÍ', TERCEIRO.opp, true)}
+      <details class="glass-panel leg-fold" open>
+        <summary>
+          <span class="lf-title">Copa União · 3º lugar</span>
+          <span class="lf-sub">Chave Ouro</span>
+          <span class="lf-pill">Pódio</span>
+        </summary>
+        <div class="lf-body">
+          <div class="lf-match"><span class="our">METALÚRGICOS</span><i>×</i><span>RIVER DO BELÉM</span></div>
+          <div class="lf-when">Ida 4 × 7 · Volta 12 × 0 · Total 16 × 7 em pontos</div>
+          <div class="lf-venue">Obrigado a todos que acompanharam a campanha!</div>
+        </div>
+      </details>
     </div>
-    <div class="semi-foot">Na ida, o River venceu por 7 × 4 em pontos. Chave Ouro: o Benfica Mogi foi campeão, com 14 × 13 nos gols sobre o Santo André FS (6 × 6 em pontos).</div>`;
+    <div class="semi-foot">Chave Ouro: Benfica Mogi campeão (14 × 13 nos gols sobre o Santo André FS), Santo André vice, Metalúrgicos em 3º e River em 4º. Prata: Mercedes campeão sobre o Vila Ema. Bronze: Paulista Mooca campeão sobre o Ocian Praia.</div>`;
 }
 
 // ───────── NOSSO CONFRONTO ─────────
@@ -1506,6 +1538,13 @@ function legRows(list, date, usHome, opp, oppLabel) {
 }
 function renderTerceiroIda() {
   document.getElementById('terceiroGrid').innerHTML = `
+    <div class="glass-panel leg-panel">
+      <div class="leg-head">
+        <div><div class="leg-title">Volta · 28/11</div><div class="leg-sub">Nossa casa</div></div>
+      </div>
+      <div class="leg-rows">${legRows(TERCEIRO_VOLTA, '28/11', true, 'RIVER DO BELÉM', 'River do Belém')}</div>
+      ${venueBox(VENUE_HOME)}
+    </div>
     <div class="glass-panel leg-panel">
       <div class="leg-head">
         <div><div class="leg-title">Ida · 21/11</div><div class="leg-sub">Casa do River</div></div>
@@ -1566,9 +1605,9 @@ const sh = n => SHORT[n] || n;
 
 // 12 confrontos = quartas Ouro / Prata / Bronze (índices em TIES). Ordem provisória: [QF1, QF2 | QF3, QF4]
 const CHAVES = [
-  { key:'OURO', icon:'🥇', cls:'ouro', open:true, qf:[9, 5, 7, 11], sf:['01/11 · 14/11','31/10 · 14/11'], sfT:[12, 13], finT:18, final:'22/11 · Ciro I' },
-  { key:'PRATA', icon:'🥈', cls:'prata', open:false, qf:[3, 4, 6, 8], sf:['31/10 · 14/11','08/11 · 15/11'], sfT:[14, 15], final:'29/11 · Ciro I' },
-  { key:'BRONZE', icon:'🥉', cls:'bronze', open:false, qf:[0, 2, 1, 10], sf:['01/11 · 15/11','31/10 · 14/11'], sfT:[16, 17], final:'28/11 · Ciro I' }
+  { key:'OURO', icon:'🥇', cls:'ouro', open:true, qf:[9, 5, 7, 11], sf:['01/11 · 14/11','31/10 · 14/11'], sfT:[12, 13], finT:18, thirdT:19, final:'22/11 · Ciro I' },
+  { key:'PRATA', icon:'🥈', cls:'prata', open:false, qf:[3, 4, 6, 8], sf:['31/10 · 14/11','08/11 · 15/11'], sfT:[14, 15], finT:20, final:'29/11 · Ciro I' },
+  { key:'BRONZE', icon:'🥉', cls:'bronze', open:false, qf:[0, 2, 1, 10], sf:['01/11 · 15/11','31/10 · 14/11'], sfT:[16, 17], finT:21, final:'28/11 · Ciro I' }
 ];
 
 function matchCard(ti, label, extra) {
@@ -1608,7 +1647,7 @@ function chaveHtml(ch) {
     ? `<div class="mt-t ${isUs(n) ? 'our' : ''}" title="${n}"><span class="nm">${sh(n)}</span><span class="sc">–</span></div>`
     : `<div class="mt-t tbd"><span class="nm">${fb}</span><span class="sc">–</span></div>`;
   const fin = ch.finT != null
-    ? `<div class="trophy">🏆</div>${matchCard(ch.finT, 'FINAL', 'final')}`
+    ? `<div class="trophy">🏆</div>${matchCard(ch.finT, 'FINAL', 'final')}${ch.thirdT != null ? matchCard(ch.thirdT, '3º LUGAR') : ''}`
     : `<div class="trophy">🏆</div><div class="mt final"><div class="mt-top"><span>Final ${ch.key}</span><span>${ch.final}</span></div>
       ${frow(fw(0), 'Venc. Semi 1')}<div class="mt-vs"><span>VS</span></div>${frow(fw(1), 'Venc. Semi 2')}</div>`;
   return `<div class="bk-scroll"><div class="bk">
@@ -1648,7 +1687,7 @@ function openFinal(i) {
   const res = W.w ? `<div class="md-res"><b>${t[W.w]}</b> campeão · ${s.pa} × ${s.pb} em pontos${W.byGoals ? ` · desempate nos gols (${s.ga} × ${s.gb})` : ''}</div>` : '';
   document.getElementById('modalBody').innerHTML = `
     <div class="md-title">${t.a} × ${t.b}</div>
-    <div class="md-sub">Final · Chave Ouro · ${t.d1} · Ciro I</div>
+    <div class="md-sub">Final · Chave ${(() => { const k = (CHAVES.find(c => c.finT === i) || { key: 'OURO' }).key; return k.charAt(0) + k.slice(1).toLowerCase(); })()} · ${t.d1}</div>
     <table class="md-table">
       <thead><tr><th>Cat.</th><th>Jogo<br>${t.a.split(' ')[0]} × ${t.b.split(' ')[0]}</th><th>Pts<br>${t.a.split(' ')[0]} × ${t.b.split(' ')[0]}</th></tr></thead>
       <tbody>${rows}<tr class="tot"><td>Total</td><td style="text-align:right">Gols: ${s.ga} × ${s.gb}</td><td class="sc">${s.pa} × ${s.pb}</td></tr></tbody>
@@ -1680,7 +1719,7 @@ function openTie(i) {
   }
   document.getElementById('modalBody').innerHTML = `
     <div class="md-title">${t.a} × ${t.b}</div>
-    <div class="md-sub">${i >= 12 ? 'Semifinal' : 'Quartas'} · Chave ${(CHAVES.find(c=>c.qf.includes(i)||(c.sfT||[]).includes(i))||{key:''}).key} · Ida ${t.d1} · Volta ${t.d2}</div>
+    <div class="md-sub">${i === 19 ? '3º lugar' : i >= 12 ? 'Semifinal' : 'Quartas'} · Chave ${i === 19 ? 'OURO' : (CHAVES.find(c=>c.qf.includes(i)||(c.sfT||[]).includes(i))||{key:''}).key} · Ida ${t.d1} · Volta ${t.d2}</div>
     <table class="md-table">
       <thead><tr><th>Cat.</th><th>Ida<br>${t.a.split(' ')[0]} × ${t.b.split(' ')[0]}</th><th>Volta<br>${t.b.split(' ')[0]} × ${t.a.split(' ')[0]}</th><th>Pts<br>${t.a.split(' ')[0]} × ${t.b.split(' ')[0]}</th></tr></thead>
       <tbody>${rows}<tr class="tot"><td>Total</td><td colspan="2" style="text-align:right">Gols: ${s.ga} × ${s.gb}</td><td class="sc">${s.pa} × ${s.pb}</td></tr></tbody>
@@ -1698,7 +1737,7 @@ function renderArtilharia() {
   const el = document.getElementById('artilhariaList');
   el.innerHTML = [7, 8, 9, 10].map(cat => {
     const arr = [];
-    IDA.concat(VOLTA, SEMI_IDA, SEMI_VOLTA, TERCEIRO_IDA).filter(g => g.cat === cat).forEach(g => g.usGoals.filter(([n, num]) => num).forEach(([n, num, q]) => { const x = arr.find(y => y.num === num); if (x) x.goals += q; else arr.push({ name:n, num, goals:q }); }));
+    IDA.concat(VOLTA, SEMI_IDA, SEMI_VOLTA, TERCEIRO_IDA, TERCEIRO_VOLTA).filter(g => g.cat === cat).forEach(g => g.usGoals.filter(([n, num]) => num).forEach(([n, num, q]) => { const x = arr.find(y => y.num === num); if (x) x.goals += q; else arr.push({ name:n, num, goals:q }); }));
     arr.sort((a, b) => b.goals - a.goals);
     const total = arr.reduce((s, x) => s + x.goals, 0);
     const rows = arr.length ? arr.map((s, idx) => `
@@ -1715,9 +1754,9 @@ function renderArtilharia() {
   }).join('');
 }
 
-// ───────── RANKING GERAL DA FEDERAÇÃO (Iniciação A2, Sub 7 + 8 + 9 + 10, até 24/11) ─────────
+// ───────── RANKING GERAL DA FEDERAÇÃO (Iniciação A2, Sub 7 + 8 + 9 + 10, até 03/12) ─────────
 // Total = índice técnico + bonificações + negativos (é ele que define a posição)
-const RANKING = [{"pos":1,"team":"SANTO ANDRÉ FUTSAL","pts":255,"j":122,"v":80,"e":15,"d":27,"gp":475,"gc":260,"sg":215,"it":2090,"bonus":4650,"neg":-4,"total":6736},{"pos":2,"team":"SPORT BENFICA DE MOGI","pts":226,"j":120,"v":71,"e":13,"d":36,"gp":395,"gc":274,"sg":121,"it":1883,"bonus":3700,"neg":-38,"total":5545},{"pos":3,"team":"ADC MERCEDES BENZ","pts":217,"j":118,"v":68,"e":13,"d":37,"gp":338,"gc":212,"sg":126,"it":1839,"bonus":3650,"neg":-225,"total":5264},{"pos":4,"team":"RIVER DO BELÉM","pts":217,"j":120,"v":67,"e":16,"d":37,"gp":372,"gc":288,"sg":84,"it":1808,"bonus":3050,"neg":-14,"total":4844},{"pos":5,"team":"METALÚRGICOS DE JUNDIAÍ","pts":231,"j":119,"v":70,"e":21,"d":28,"gp":379,"gc":248,"sg":131,"it":1941,"bonus":2600,"neg":-24,"total":4517},{"pos":6,"team":"CLUBE BATALHA","pts":194,"j":121,"v":59,"e":17,"d":45,"gp":319,"gc":251,"sg":68,"it":1603,"bonus":2590,"neg":-15,"total":4178},{"pos":7,"team":"A. UNIÃO MAUÁ","pts":199,"j":118,"v":60,"e":19,"d":39,"gp":296,"gc":243,"sg":53,"it":1686,"bonus":1900,"neg":-4,"total":3582},{"pos":8,"team":"ADC MARVEL","pts":177,"j":115,"v":52,"e":21,"d":42,"gp":244,"gc":206,"sg":38,"it":1539,"bonus":1650,"neg":-49,"total":3140},{"pos":9,"team":"INST. BONS DE BOLA","pts":179,"j":117,"v":53,"e":20,"d":44,"gp":326,"gc":279,"sg":47,"it":1530,"bonus":1520,"neg":-2,"total":3048},{"pos":10,"team":"GR GREMETAL","pts":171,"j":119,"v":52,"e":15,"d":52,"gp":334,"gc":308,"sg":26,"it":1437,"bonus":1240,"neg":-2,"total":2675},{"pos":11,"team":"A.D. SUZANO","pts":176,"j":119,"v":50,"e":26,"d":43,"gp":318,"gc":292,"sg":26,"it":1479,"bonus":1130,"neg":-17,"total":2592},{"pos":12,"team":"CTC VILA EMA","pts":161,"j":115,"v":49,"e":14,"d":52,"gp":286,"gc":300,"sg":-14,"it":1400,"bonus":1160,"neg":-28,"total":2532},{"pos":13,"team":"S.E.R. CAIEIRAS","pts":143,"j":115,"v":42,"e":17,"d":56,"gp":253,"gc":345,"sg":-92,"it":1243,"bonus":1270,"neg":-4,"total":2509},{"pos":14,"team":"AD SANTO ANDRÉ FUTSAL","pts":148,"j":120,"v":43,"e":19,"d":58,"gp":321,"gc":349,"sg":-28,"it":1233,"bonus":1110,"neg":-44,"total":2299},{"pos":15,"team":"ADEF/COTIA","pts":173,"j":117,"v":52,"e":17,"d":48,"gp":313,"gc":309,"sg":4,"it":1479,"bonus":780,"neg":-4,"total":2255},{"pos":16,"team":"MX7 DIADEMA","pts":154,"j":120,"v":44,"e":22,"d":54,"gp":302,"gc":334,"sg":-32,"it":1283,"bonus":790,"neg":-4,"total":2069},{"pos":17,"team":"G.D.R. 7 DE SETEMBRO","pts":158,"j":117,"v":48,"e":14,"d":55,"gp":303,"gc":350,"sg":-47,"it":1350,"bonus":680,"neg":-50,"total":1980},{"pos":18,"team":"AE FRIBURGO","pts":146,"j":117,"v":45,"e":11,"d":61,"gp":295,"gc":330,"sg":-35,"it":1248,"bonus":460,"neg":-16,"total":1692},{"pos":19,"team":"AD NANDO GRANA","pts":143,"j":117,"v":43,"e":14,"d":60,"gp":306,"gc":368,"sg":-62,"it":1222,"bonus":420,"neg":-8,"total":1634},{"pos":20,"team":"AE FUTMAX","pts":120,"j":117,"v":35,"e":15,"d":67,"gp":191,"gc":346,"sg":-155,"it":1026,"bonus":610,"neg":-6,"total":1630},{"pos":21,"team":"A. PAULISTA FC MOOCA","pts":115,"j":112,"v":33,"e":16,"d":63,"gp":264,"gc":364,"sg":-100,"it":1027,"bonus":600,"neg":-8,"total":1619},{"pos":22,"team":"OCIAN PRAIA CLUBE","pts":130,"j":113,"v":37,"e":19,"d":57,"gp":248,"gc":290,"sg":-42,"it":1150,"bonus":500,"neg":-60,"total":1590},{"pos":23,"team":"CHUTE FUTSAL","pts":120,"j":113,"v":35,"e":15,"d":63,"gp":259,"gc":346,"sg":-87,"it":1062,"bonus":500,"neg":-13,"total":1549},{"pos":24,"team":"AA WIMPRO GUARULHOS","pts":72,"j":115,"v":21,"e":9,"d":85,"gp":159,"gc":404,"sg":-245,"it":626,"bonus":420,"neg":-96,"total":950}];
+const RANKING = [{"pos":1,"team":"SANTO ANDRÉ FUTSAL","pts":255,"j":122,"v":80,"e":15,"d":27,"gp":475,"gc":260,"sg":215,"it":2090,"bonus":4650,"neg":-2,"total":6738},{"pos":2,"team":"SPORT BENFICA DE MOGI","pts":226,"j":120,"v":71,"e":13,"d":36,"gp":395,"gc":274,"sg":121,"it":1883,"bonus":3700,"neg":-20,"total":5563},{"pos":3,"team":"ADC MERCEDES BENZ","pts":229,"j":122,"v":72,"e":13,"d":37,"gp":357,"gc":215,"sg":142,"it":1877,"bonus":3900,"neg":-223,"total":5554},{"pos":4,"team":"RIVER DO BELÉM","pts":217,"j":124,"v":67,"e":16,"d":41,"gp":379,"gc":306,"sg":73,"it":1750,"bonus":3050,"neg":-7,"total":4793},{"pos":5,"team":"METALÚRGICOS DE JUNDIAÍ","pts":243,"j":123,"v":74,"e":21,"d":28,"gp":397,"gc":255,"sg":142,"it":1976,"bonus":2600,"neg":-14,"total":4562},{"pos":6,"team":"CLUBE BATALHA","pts":204,"j":125,"v":62,"e":18,"d":45,"gp":335,"gc":258,"sg":77,"it":1632,"bonus":2590,"neg":-8,"total":4214},{"pos":7,"team":"A. UNIÃO MAUÁ","pts":200,"j":122,"v":60,"e":20,"d":42,"gp":303,"gc":259,"sg":44,"it":1639,"bonus":1900,"neg":-2,"total":3537},{"pos":8,"team":"ADC MARVEL","pts":183,"j":119,"v":54,"e":21,"d":44,"gp":256,"gc":214,"sg":42,"it":1538,"bonus":1650,"neg":-25,"total":3163},{"pos":9,"team":"INST. BONS DE BOLA","pts":185,"j":121,"v":55,"e":20,"d":46,"gp":334,"gc":291,"sg":43,"it":1529,"bonus":1520,"neg":-1,"total":3048},{"pos":10,"team":"GR GREMETAL","pts":177,"j":123,"v":54,"e":15,"d":54,"gp":351,"gc":322,"sg":29,"it":1439,"bonus":1240,"neg":-1,"total":2678},{"pos":11,"team":"CTC VILA EMA","pts":161,"j":119,"v":49,"e":14,"d":56,"gp":289,"gc":319,"sg":-30,"it":1353,"bonus":1310,"neg":-14,"total":2649},{"pos":12,"team":"A.D. SUZANO","pts":176,"j":119,"v":50,"e":26,"d":43,"gp":318,"gc":292,"sg":26,"it":1479,"bonus":1130,"neg":-9,"total":2600},{"pos":13,"team":"S.E.R. CAIEIRAS","pts":147,"j":119,"v":43,"e":18,"d":58,"gp":259,"gc":355,"sg":-96,"it":1235,"bonus":1270,"neg":-3,"total":2502},{"pos":14,"team":"AD SANTO ANDRÉ FUTSAL","pts":148,"j":120,"v":43,"e":19,"d":58,"gp":321,"gc":349,"sg":-28,"it":1233,"bonus":1110,"neg":-32,"total":2311},{"pos":15,"team":"ADEF/COTIA","pts":179,"j":121,"v":54,"e":17,"d":50,"gp":327,"gc":326,"sg":1,"it":1479,"bonus":780,"neg":-2,"total":2257},{"pos":16,"team":"MX7 DIADEMA","pts":154,"j":120,"v":44,"e":22,"d":54,"gp":302,"gc":334,"sg":-32,"it":1283,"bonus":790,"neg":-2,"total":2071},{"pos":17,"team":"G.D.R. 7 DE SETEMBRO","pts":158,"j":117,"v":48,"e":14,"d":55,"gp":303,"gc":350,"sg":-47,"it":1350,"bonus":680,"neg":-46,"total":1984},{"pos":18,"team":"A. PAULISTA FC MOOCA","pts":124,"j":116,"v":36,"e":16,"d":64,"gp":281,"gc":372,"sg":-91,"it":1069,"bonus":700,"neg":-4,"total":1765},{"pos":19,"team":"AE FRIBURGO","pts":146,"j":117,"v":45,"e":11,"d":61,"gp":295,"gc":330,"sg":-35,"it":1248,"bonus":460,"neg":-8,"total":1700},{"pos":20,"team":"OCIAN PRAIA CLUBE","pts":133,"j":117,"v":38,"e":19,"d":60,"gp":256,"gc":307,"sg":-51,"it":1137,"bonus":560,"neg":-32,"total":1665},{"pos":21,"team":"AE FUTMAX","pts":127,"j":121,"v":37,"e":16,"d":68,"gp":201,"gc":352,"sg":-151,"it":1050,"bonus":610,"neg":-3,"total":1657},{"pos":22,"team":"AD NANDO GRANA","pts":143,"j":117,"v":43,"e":14,"d":60,"gp":306,"gc":368,"sg":-62,"it":1222,"bonus":420,"neg":-4,"total":1638},{"pos":23,"team":"CHUTE FUTSAL","pts":130,"j":117,"v":38,"e":16,"d":63,"gp":276,"gc":350,"sg":-74,"it":1111,"bonus":500,"neg":-7,"total":1604},{"pos":24,"team":"AA WIMPRO GUARULHOS","pts":73,"j":119,"v":21,"e":10,"d":88,"gp":163,"gc":421,"sg":-258,"it":613,"bonus":420,"neg":-83,"total":950}];
 const fmt = n => n.toLocaleString('pt-BR');
 const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 function renderClassif() {
