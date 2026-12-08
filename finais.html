@@ -1512,7 +1512,7 @@ function renderArtilharia() {
   }
 
   container.innerHTML = sorted.map((s, idx) => {
-    const pObj = PLAYERS.find(p => p.displayName === s.name || p.name === s.name || s.name.includes(p.name));
+    const pObj = PLAYERS.find(p => p.displayName === s.name) || PLAYERS.find(p => p.name === s.name);
     const photo = pObj ? pObj.photo : 'icones/avatar.avif';
     const cleanNameStr = pObj ? pObj.name : (s.name.split('-')[1]?.trim() || s.name);
 
